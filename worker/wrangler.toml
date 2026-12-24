@@ -1,0 +1,13 @@
+name = "shortlist-worker"
+account_id = "3d1abdfc0b1a56849c893b447f853f45"
+main = "src/index.ts"
+compatibility_date = "2025-05-01"
+
+[triggers]
+crons = ["*/30 * * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "shortlist-db"
+database_id = "502af6a0-9f2e-499a-8956-16ac35256b30"
+migrations_dir = "migrations"
