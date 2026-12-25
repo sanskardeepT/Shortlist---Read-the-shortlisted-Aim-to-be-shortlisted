@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/ads_service.dart';
 import '../../core/preferences.dart';
 import '../../data/api_client.dart';
 import '../../data/database.dart';
@@ -61,7 +62,13 @@ class FeedNotifier extends AsyncNotifier<FeedState> {
     final updated = current.items
         .map((e) => e.id == item.id ? e.copyWith(isRead: true) : e)
         .toList();
-    state = AsyncData(FeedState(items: updated, isOffline: current.isOffline));
+    final nextState = FeedState(items: updated, isOffline: current.isOffline);
+    state = AsyncData(nextState);
+    if (nextState.allDone) {
+      await AdsService.showPostSessionInterstitialOncePerDay(
+        ref.read(sharedPrefsProvider),
+      );
+    }
   }
 }
 

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'core/ads_service.dart';
 import 'core/notifications.dart';
 import 'core/preferences.dart';
 import 'core/router.dart';
@@ -35,7 +36,10 @@ class _ShortlistAppState extends ConsumerState<ShortlistApp> {
   @override
   void initState() {
     super.initState();
-    Future.microtask(() => initNotifications(ref.read(routerProvider)));
+    Future.microtask(() {
+      initNotifications(ref.read(routerProvider));
+      AdsService.initWithConsent();
+    });
   }
 
   @override

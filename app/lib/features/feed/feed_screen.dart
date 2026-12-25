@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/ads_service.dart';
 import '../../core/preferences.dart';
 import '../../data/models.dart';
 import '../../l10n/app_localizations.dart';
@@ -160,6 +161,10 @@ class FeedScreen extends ConsumerWidget {
                       ),
                     ),
                   ),
+                const Padding(
+                  padding: EdgeInsets.only(top: 12),
+                  child: FeedBannerAd(),
+                ),
               ],
             ),
           );
