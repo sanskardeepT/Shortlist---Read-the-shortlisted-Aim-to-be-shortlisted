@@ -2,7 +2,7 @@ import type { RawNewsItem } from '../types.ts';
 import type { SourceAdapter } from './types.ts';
 
 const PIB_RSS_URL = 'https://www.pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3';
-const MAX_ITEMS_PER_RUN = 10;
+const MAX_ITEMS_PER_RUN = 15;
 
 function decodeXmlEntities(input: string): string {
   return input

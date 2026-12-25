@@ -145,12 +145,18 @@ const Map<String, double> _subjectWeights = {
   'Maharashtra': 1.2,
 };
 
-double computeItemScore(NewsItemModel item, String userExam, {DateTime? now}) {
+double computeItemScore(
+  NewsItemModel item,
+  String userExam, {
+  String userState = 'Maharashtra',
+  DateTime? now,
+}) {
   final refNow = now ?? DateTime.now().toUtc();
   double score = 0;
 
   if (item.priority == 'must-read') score += 40;
   if (item.exam == userExam || item.exam == 'both') score += 25;
+  if (userState == 'Maharashtra' && item.maharashtraFlag) score += 35;
   if (userExam == 'MPSC' && item.maharashtraFlag) score += 20;
 
   score += (_subjectWeights[item.subject] ?? 1.0) * 10;
@@ -164,12 +170,13 @@ double computeItemScore(NewsItemModel item, String userExam, {DateTime? now}) {
 List<NewsItemModel> sortFeedItems(
   List<NewsItemModel> items,
   String userExam, {
+  String userState = 'Maharashtra',
   DateTime? now,
 }) {
   final copy = List<NewsItemModel>.from(items);
   copy.sort((a, b) {
-    final sa = computeItemScore(a, userExam, now: now);
-    final sb = computeItemScore(b, userExam, now: now);
+    final sa = computeItemScore(a, userExam, userState: userState, now: now);
+    final sb = computeItemScore(b, userExam, userState: userState, now: now);
     return sb.compareTo(sa);
   });
   return copy;
@@ -180,6 +187,7 @@ class UserProfile {
   final String inviteCode;
   final String exam; // UPSC | MPSC
   final String lang; // en | hi | mr
+  final String newsState; // Maharashtra | All India
   final String homeDistrict;
   final String degree;
   final String hobby;
@@ -191,6 +199,7 @@ class UserProfile {
     this.inviteCode = '',
     this.exam = 'UPSC',
     this.lang = 'en',
+    this.newsState = 'Maharashtra',
     this.homeDistrict = '',
     this.degree = '',
     this.hobby = '',
@@ -203,6 +212,7 @@ class UserProfile {
     String? inviteCode,
     String? exam,
     String? lang,
+    String? newsState,
     String? homeDistrict,
     String? degree,
     String? hobby,
@@ -214,6 +224,7 @@ class UserProfile {
         inviteCode: inviteCode ?? this.inviteCode,
         exam: exam ?? this.exam,
         lang: lang ?? this.lang,
+        newsState: newsState ?? this.newsState,
         homeDistrict: homeDistrict ?? this.homeDistrict,
         degree: degree ?? this.degree,
         hobby: hobby ?? this.hobby,

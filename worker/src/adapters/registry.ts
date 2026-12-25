@@ -1,4 +1,5 @@
 import { pibAdapter } from './pib.ts';
+import { rbiAdapter } from './rbi.ts';
 import type { SourceAdapter } from './types.ts';
 
 const disabledStub = (id: string, name: string): SourceAdapter => ({
@@ -12,7 +13,7 @@ const disabledStub = (id: string, name: string): SourceAdapter => ({
 
 export const SOURCE_ADAPTERS: SourceAdapter[] = [
   pibAdapter,
-  disabledStub('rbi', 'RBI Press Releases'),
+  rbiAdapter,
   disabledStub('isro', 'ISRO'),
   disabledStub('mahasamvad', 'Mahasamvad / DGIPR (OFF until permission)'),
 ];

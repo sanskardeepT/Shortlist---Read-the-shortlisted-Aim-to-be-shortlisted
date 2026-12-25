@@ -27,10 +27,11 @@ class ApiClient {
   Future<List<NewsItemModel>> fetchFeed({
     required String exam,
     required String lang,
+    String state = 'Maharashtra',
   }) async {
     final res = await _dio.get<Map<String, dynamic>>(
       '/api/feed',
-      queryParameters: {'exam': exam, 'lang': lang},
+      queryParameters: {'exam': exam, 'lang': lang, 'state': state},
     );
     final rawList = (res.data?['items'] as List?) ?? const [];
     return rawList

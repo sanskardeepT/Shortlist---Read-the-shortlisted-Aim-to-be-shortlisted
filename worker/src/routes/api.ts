@@ -43,6 +43,12 @@ export async function handleApiRequest(request: Request, env: Env): Promise<Resp
   if (path === '/api/feed' && request.method === 'GET') {
     const lang = (url.searchParams.get('lang') ?? 'en') as LanguageCode;
     const validLang: LanguageCode = ['en', 'hi', 'mr'].includes(lang) ? lang : 'en';
+    const state = url.searchParams.get('state') ?? 'Maharashtra';
+
+    const orderBy =
+      state === 'Maharashtra'
+        ? 'maharashtra_flag DESC, published_at DESC'
+        : 'published_at DESC';
 
     const rows = await env.DB.prepare(
       `SELECT id, source_id, source_url, published_at, exam, subject, paper,
@@ -50,8 +56,8 @@ export async function handleApiRequest(request: Request, env: Env): Promise<Resp
               image_url, image_credit, is_correction, correction_note
        FROM news_items
        WHERE status = 'approved' AND priority != 'skip'
-       ORDER BY published_at DESC
-       LIMIT 30`,
+       ORDER BY ${orderBy}
+       LIMIT 40`,
     ).all<Record<string, any>>();
 
     const items = rows.results.map((r) => {

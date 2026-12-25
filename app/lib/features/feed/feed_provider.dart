@@ -27,22 +27,29 @@ class FeedNotifier extends AsyncNotifier<FeedState> {
   @override
   Future<FeedState> build() async {
     final profile = ref.watch(userProfileProvider);
-    return _load(profile.exam, profile.lang);
+    return _load(profile.exam, profile.lang, profile.newsState);
   }
 
-  Future<FeedState> _load(String exam, String lang) async {
+  Future<FeedState> _load(String exam, String lang, String newsState) async {
     final db = ref.read(databaseProvider);
     final api = ref.read(apiClientProvider);
 
     try {
-      final remote = await api.fetchFeed(exam: exam, lang: lang);
+      final remote =
+          await api.fetchFeed(exam: exam, lang: lang, state: newsState);
       await db.upsertFeedItems(remote, lang);
       final cached = await db.getCachedFeed(lang);
-      return FeedState(items: sortFeedItems(cached, exam), isOffline: false);
+      return FeedState(
+        items: sortFeedItems(cached, exam, userState: newsState),
+        isOffline: false,
+      );
     } catch (e) {
       final cached = await db.getCachedFeed(lang);
       if (cached.isNotEmpty) {
-        return FeedState(items: sortFeedItems(cached, exam), isOffline: true);
+        return FeedState(
+          items: sortFeedItems(cached, exam, userState: newsState),
+          isOffline: true,
+        );
       }
       return FeedState(error: e.toString(), isOffline: true);
     }
@@ -51,7 +58,9 @@ class FeedNotifier extends AsyncNotifier<FeedState> {
   Future<void> refresh() async {
     final profile = ref.read(userProfileProvider);
     state = const AsyncLoading();
-    state = AsyncData(await _load(profile.exam, profile.lang));
+    state = AsyncData(
+      await _load(profile.exam, profile.lang, profile.newsState),
+    );
   }
 
   Future<void> markAsRead(NewsItemModel item) async {

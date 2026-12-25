@@ -59,6 +59,19 @@ class SettingsScreen extends ConsumerWidget {
               );
             },
           ),
+          const SizedBox(height: 20),
+          Text('News state priority',
+              style: Theme.of(context).textTheme.labelMedium),
+          const SizedBox(height: 8),
+          SegmentedButton<String>(
+            segments: const [
+              ButtonSegment(value: 'Maharashtra', label: Text('Maharashtra')),
+              ButtonSegment(value: 'All India', label: Text('All India')),
+            ],
+            selected: {profile.newsState},
+            onSelectionChanged: (s) =>
+                ref.read(userProfileProvider.notifier).setNewsState(s.first),
+          ),
           const SizedBox(height: 16),
           SwitchListTile(
             contentPadding: EdgeInsets.zero,

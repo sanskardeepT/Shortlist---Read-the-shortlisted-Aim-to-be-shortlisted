@@ -22,6 +22,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
 
   String _exam = 'UPSC';
   String _lang = 'en';
+  String _newsState = 'Maharashtra';
   bool _submitting = false;
   String? _error;
 
@@ -67,6 +68,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
           inviteCode: code,
           exam: _exam,
           lang: _lang,
+          newsState: _newsState,
           homeDistrict: _districtCtrl.text,
           degree: _degreeCtrl.text,
           hobby: _hobbyCtrl.text,
@@ -130,6 +132,17 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                   setState(() => _lang = s.first);
                   ref.read(userProfileProvider.notifier).setLanguage(s.first);
                 },
+              ),
+              const SizedBox(height: 16),
+              Text('News state priority', style: theme.textTheme.labelMedium),
+              const SizedBox(height: 8),
+              SegmentedButton<String>(
+                segments: const [
+                  ButtonSegment(value: 'Maharashtra', label: Text('Maharashtra')),
+                  ButtonSegment(value: 'All India', label: Text('All India')),
+                ],
+                selected: {_newsState},
+                onSelectionChanged: (s) => setState(() => _newsState = s.first),
               ),
               const SizedBox(height: 16),
               TextField(

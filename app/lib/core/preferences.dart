@@ -23,6 +23,7 @@ class UserProfileNotifier extends Notifier<UserProfile> {
       inviteCode: prefs.getString('invite_code') ?? '',
       exam: prefs.getString('exam') ?? 'UPSC',
       lang: prefs.getString('lang') ?? 'en',
+      newsState: prefs.getString('news_state') ?? 'Maharashtra',
       homeDistrict: prefs.getString('home_district') ?? '',
       degree: prefs.getString('degree') ?? '',
       hobby: prefs.getString('hobby') ?? '',
@@ -35,6 +36,7 @@ class UserProfileNotifier extends Notifier<UserProfile> {
     required String inviteCode,
     required String exam,
     required String lang,
+    String newsState = 'Maharashtra',
     String homeDistrict = '',
     String degree = '',
     String hobby = '',
@@ -44,6 +46,7 @@ class UserProfileNotifier extends Notifier<UserProfile> {
     await prefs.setString('invite_code', inviteCode.trim().toUpperCase());
     await prefs.setString('exam', exam);
     await prefs.setString('lang', lang);
+    await prefs.setString('news_state', newsState);
     await prefs.setString('home_district', homeDistrict.trim());
     await prefs.setString('degree', degree.trim());
     await prefs.setString('hobby', hobby.trim());
@@ -53,10 +56,16 @@ class UserProfileNotifier extends Notifier<UserProfile> {
       inviteCode: inviteCode.trim().toUpperCase(),
       exam: exam,
       lang: lang,
+      newsState: newsState,
       homeDistrict: homeDistrict.trim(),
       degree: degree.trim(),
       hobby: hobby.trim(),
     );
+  }
+
+  Future<void> setNewsState(String newsState) async {
+    await ref.read(sharedPrefsProvider).setString('news_state', newsState);
+    state = state.copyWith(newsState: newsState);
   }
 
   Future<void> setExam(String exam) async {

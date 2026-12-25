@@ -110,11 +110,36 @@ class FeedScreen extends ConsumerWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        l10n.readProgress(feed.readCount, feed.items.length),
-                        style: theme.textTheme.labelMedium,
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            l10n.readProgress(feed.readCount, feed.items.length),
+                            style: theme.textTheme.labelMedium,
+                          ),
+                          SegmentedButton<String>(
+                            showSelectedIcon: false,
+                            style: const ButtonStyle(
+                              visualDensity: VisualDensity.compact,
+                            ),
+                            segments: const [
+                              ButtonSegment(
+                                value: 'Maharashtra',
+                                label: Text('Maharashtra'),
+                              ),
+                              ButtonSegment(
+                                value: 'All India',
+                                label: Text('All India'),
+                              ),
+                            ],
+                            selected: {profile.newsState},
+                            onSelectionChanged: (s) => ref
+                                .read(userProfileProvider.notifier)
+                                .setNewsState(s.first),
+                          ),
+                        ],
                       ),
-                      const SizedBox(height: 6),
+                      const SizedBox(height: 8),
                       LinearProgressIndicator(
                         value: feed.items.isEmpty
                             ? 0
