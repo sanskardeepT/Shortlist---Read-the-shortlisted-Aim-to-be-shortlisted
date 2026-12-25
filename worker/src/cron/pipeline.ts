@@ -20,6 +20,8 @@ async function getConfigValue(db: D1Database, key: string, fallback: string): Pr
 
 export async function runPipeline(env: Env): Promise<PipelineSummary> {
   const model = await getConfigValue(env.DB, 'gemini_model', 'gemini-3.5-flash-lite');
+  const autoApprove =
+    (await getConfigValue(env.DB, 'auto_approve', '1')) === '1';
   const flagsRaw = await getConfigValue(env.DB, 'source_flags', '{"pib":true}');
   let flags: SourceFlags = { pib: true };
   try {
@@ -65,12 +67,15 @@ export async function runPipeline(env: Env): Promise<PipelineSummary> {
     if (enriched.ok) {
       const d = enriched.data;
       const contentJson = JSON.stringify({ en: d.en, hi: d.hi, mr: d.mr });
+      const status =
+        autoApprove && d.priority !== 'skip' ? 'approved' : 'draft';
+      const approvedAt = status === 'approved' ? new Date().toISOString() : null;
       await env.DB.prepare(
         `INSERT INTO news_items (
           id, source_id, source_url, source_title, published_at, status,
           exam, subject, paper, question_type, maharashtra_flag, priority,
-          content_json, raw_excerpt
-        ) VALUES (?, ?, ?, ?, ?, 'draft', ?, ?, ?, ?, ?, ?, ?, ?)`,
+          content_json, raw_excerpt, approved_at
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       )
         .bind(
           id,
@@ -78,6 +83,7 @@ export async function runPipeline(env: Env): Promise<PipelineSummary> {
           item.source_url,
           item.source_title,
           item.published_at,
+          status,
           d.exam,
           d.subject,
           d.paper,
@@ -86,6 +92,7 @@ export async function runPipeline(env: Env): Promise<PipelineSummary> {
           d.priority,
           contentJson,
           item.raw_excerpt,
+          approvedAt,
         )
         .run();
       inserted++;
