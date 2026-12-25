@@ -1,4 +1,5 @@
 import { runPipeline } from '../cron/pipeline.ts';
+import { sendMustReadPush } from '../fcm.ts';
 import type { Env } from '../types.ts';
 import {
   clearAdminCookie,
@@ -178,9 +179,22 @@ export async function handleAdminRequest(request: Request, env: Env): Promise<Re
       )
       .run();
 
+    let pushNote = '';
+    if (status === 'approved' && String(form.get('priority') ?? '') === 'must-read') {
+      const exam = String(form.get('exam') ?? 'both');
+      for (const lang of ['en', 'hi', 'mr'] as const) {
+        const title = String(content[lang]?.title ?? '').trim();
+        if (title) {
+          const res = await sendMustReadPush(env, { newsId: id, exam, title, lang });
+          pushNote = res.sent ? ' (Push sent)' : ` (Push skipped: ${res.reason})`;
+          break;
+        }
+      }
+    }
+
     return new Response(null, {
       status: 303,
-      headers: { Location: `/admin?msg=Item+${status}` },
+      headers: { Location: `/admin?msg=${encodeURIComponent(`Item ${status}${pushNote}`)}` },
     });
   }
 

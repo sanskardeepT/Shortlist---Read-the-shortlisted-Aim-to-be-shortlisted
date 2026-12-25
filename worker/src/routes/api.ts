@@ -78,5 +78,27 @@ export async function handleApiRequest(request: Request, env: Env): Promise<Resp
     return jsonResponse({ items, lang: validLang });
   }
 
+  if (path === '/api/report' && request.method === 'POST') {
+    const body = (await request.json().catch(() => ({}))) as {
+      news_id?: string;
+      device_id?: string;
+      reason?: string;
+    };
+    if (!body.news_id || !body.reason) {
+      return jsonResponse({ error: 'news_id and reason required' }, 400);
+    }
+    await env.DB.prepare(
+      'INSERT INTO reports (id, news_id, device_id, reason) VALUES (?, ?, ?, ?)',
+    )
+      .bind(
+        crypto.randomUUID(),
+        body.news_id,
+        body.device_id ?? '',
+        body.reason.slice(0, 500),
+      )
+      .run();
+    return jsonResponse({ ok: true });
+  }
+
   return jsonResponse({ error: 'Not found' }, 404);
 }

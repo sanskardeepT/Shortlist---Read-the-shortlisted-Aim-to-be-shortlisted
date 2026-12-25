@@ -2,6 +2,7 @@ export interface Env {
   DB: D1Database;
   GEMINI_API_KEY: string;
   ADMIN_PASSWORD: string;
+  FCM_SERVICE_ACCOUNT_JSON?: string;
 }
 
 export type LanguageCode = 'en' | 'hi' | 'mr';
