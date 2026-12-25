@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../feed/feed_screen.dart';
 import '../glimpses/glimpses_screen.dart';
 import '../revision/revision_screen.dart';
+import '../updates/update_checker.dart';
 
 class HomeShell extends StatefulWidget {
   const HomeShell({super.key});
@@ -13,6 +14,14 @@ class HomeShell extends StatefulWidget {
 
 class _HomeShellState extends State<HomeShell> {
   int _index = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) UpdateChecker.checkAtLaunch(context);
+    });
+  }
 
   static const _screens = [
     FeedScreen(),
