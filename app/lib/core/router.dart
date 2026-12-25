@@ -3,7 +3,7 @@ import 'package:go_router/go_router.dart';
 
 import '../features/detail/detail_screen.dart';
 import '../features/discuss/discuss_screen.dart';
-import '../features/feed/feed_screen.dart';
+import '../features/home/home_shell.dart';
 import '../features/onboarding/onboarding_screen.dart';
 import '../features/settings/settings_screen.dart';
 import 'preferences.dart';
@@ -19,7 +19,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: '/feed',
-        builder: (_, __) => const FeedScreen(),
+        builder: (_, __) => const HomeShell(),
       ),
       GoRoute(
         path: '/detail/:id',

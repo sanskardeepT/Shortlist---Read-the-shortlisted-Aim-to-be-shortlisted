@@ -4,6 +4,7 @@ import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../features/revision/srs.dart';
 import 'models.dart';
 
 part 'database.g.dart';
@@ -140,6 +141,54 @@ class AppDatabase extends _$AppDatabase {
         );
       }
     });
+  }
+
+  Future<List<SrsCardState>> getDueRevisionCards() async {
+    final now = DateTime.now().toUtc();
+    final rows = await (select(revisionCards)
+          ..where((t) => t.nextDueAt.isSmallerOrEqualValue(now)))
+        .get();
+    final cards = rows
+        .map((r) => SrsCardState(
+              newsId: r.newsId,
+              questionIndex: r.questionIndex,
+              question: r.question,
+              answer: r.answer,
+              intervalDays: r.intervalDays,
+              nextDueAt: r.nextDueAt,
+              confidence: r.confidence,
+            ))
+        .toList();
+    return sortRevisionQueue(cards);
+  }
+
+  Future<void> updateRevisionCard({
+    required String newsId,
+    required int questionIndex,
+    required int nextIntervalDays,
+    required DateTime nextDueAt,
+    required int confidence,
+  }) async {
+    await (update(revisionCards)
+          ..where(
+              (t) => t.newsId.equals(newsId) & t.questionIndex.equals(questionIndex)))
+        .write(
+      RevisionCardsCompanion(
+        intervalDays: Value(nextIntervalDays),
+        nextDueAt: Value(nextDueAt),
+        confidence: Value(confidence),
+      ),
+    );
+  }
+
+  Future<List<NewsItemModel>> getGlimpses(String lang, int days) async {
+    final cutoff = DateTime.now().toUtc().subtract(Duration(days: days));
+    final rows = await (select(cachedNewsItems)
+          ..where((t) =>
+              t.lang.equals(lang) & t.publishedAt.isBiggerOrEqualValue(cutoff))
+          ..orderBy([(t) => OrderingTerm.desc(t.publishedAt)]))
+        .get();
+    return rows.map(_rowToModel).toList();
   }
 
   Future<void> clearAllData() async {
