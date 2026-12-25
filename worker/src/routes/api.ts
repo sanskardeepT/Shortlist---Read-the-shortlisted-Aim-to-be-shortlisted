@@ -1,4 +1,5 @@
 import type { Env, LanguageCode } from '../types.ts';
+import { handleDiscuss } from './discuss.ts';
 
 function jsonResponse(data: unknown, status = 200): Response {
   return new Response(JSON.stringify(data), {
@@ -98,6 +99,10 @@ export async function handleApiRequest(request: Request, env: Env): Promise<Resp
       )
       .run();
     return jsonResponse({ ok: true });
+  }
+
+  if (path === '/api/discuss' && request.method === 'POST') {
+    return handleDiscuss(request, env);
   }
 
   return jsonResponse({ error: 'Not found' }, 404);

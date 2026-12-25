@@ -1,6 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/preferences.dart';
@@ -212,13 +213,7 @@ class _DetailScreenState extends ConsumerState<DetailScreen> {
               SizedBox(
                 width: double.infinity,
                 child: FilledButton(
-                  onPressed: () {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text('AI Discuss arrives in Milestone 3'),
-                      ),
-                    );
-                  },
+                  onPressed: () => context.push('/discuss/${item.id}'),
                   child: Text(l10n.discussWithAi),
                 ),
               ),
