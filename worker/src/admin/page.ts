@@ -80,11 +80,14 @@ export async function handleAdminRequest(request: Request, env: Env): Promise<Re
 
   if (path === '/admin/run-pipeline' && request.method === 'POST') {
     const summary = await runPipeline(env);
+    const errNote = summary.adapterErrors.length
+      ? ` | Adapter errors: ${summary.adapterErrors.join('; ')}`
+      : '';
     return new Response(null, {
       status: 303,
       headers: {
         Location: `/admin?msg=${encodeURIComponent(
-          `Fetched ${summary.fetched}, added ${summary.inserted} drafts, ${summary.skippedDuplicates} duplicates, ${summary.aiFailures} AI errors`,
+          `Fetched ${summary.fetched}, added ${summary.inserted} drafts, ${summary.skippedDuplicates} duplicates, ${summary.aiFailures} AI errors${errNote}`,
         )}`,
       },
     });

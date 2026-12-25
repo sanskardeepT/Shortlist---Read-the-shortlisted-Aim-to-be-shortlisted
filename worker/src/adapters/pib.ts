@@ -62,7 +62,7 @@ export const pibAdapter: SourceAdapter = {
   async fetchItems(): Promise<RawNewsItem[]> {
     const res = await fetch(PIB_RSS_URL, {
       headers: {
-        'User-Agent': 'ShortlistNewsBot/1.0 (+https://shortlist.app)',
+        'User-Agent': 'Mozilla/5.0',
         Accept: 'application/rss+xml, application/xml, text/xml',
       },
     });
