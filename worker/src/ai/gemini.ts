@@ -10,7 +10,7 @@ Rules:
    - "title": crisp, factual headline (max 90 chars).
    - "summary" + "why_it_matters": TOGETHER MUST BE UNDER 480 CHARACTERS (hard limit 500 chars combined).
    - "recall_questions": exactly 3 short factual Q&A pairs for spaced repetition.
-   - "interview_questions": exactly 4 UPSC/MPSC interview-style questions, each with 2-3 concise model points.
+   - "interview_questions": exactly 4 UPSC/MPSC interview-style questions. EVERY item in "en", "hi", and "mr" MUST have a non-empty "q" AND "points": ["point 1", "point 2"] (2-3 non-empty strings, NEVER an empty array).
 4. Classify:
    - "exam": "UPSC" | "MPSC" | "both"
    - "subject": e.g. "Polity", "Economy", "Environment", "Science & Tech", "IR", "Geography", "Social Justice", "Maharashtra"
@@ -104,6 +104,9 @@ export async function enrichNewsItem(
       lastError = validated.errors.join('; ');
     } catch (err) {
       lastError = err instanceof Error ? err.message : String(err);
+      if (attempt === 0) {
+        await new Promise((r) => setTimeout(r, 1500));
+      }
     }
   }
 
