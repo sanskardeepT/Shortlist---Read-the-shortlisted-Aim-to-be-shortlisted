@@ -32,12 +32,10 @@ class _DetailScreenState extends ConsumerState<DetailScreen> {
 
   Future<void> _loadItem() async {
     final lang = ref.read(userProfileProvider).lang;
-    final fromFeed = ref
-        .read(feedProvider)
-        .valueOrNull
-        ?.items
-        .where((e) => e.id == widget.newsId)
-        .firstOrNull;
+    final feedState = ref.read(feedProvider).valueOrNull ??
+        await ref.read(feedProvider.future).catchError((_) => const FeedState());
+    final fromFeed =
+        feedState.items.where((e) => e.id == widget.newsId).firstOrNull;
     final item =
         fromFeed ?? await ref.read(databaseProvider).getCachedItem(widget.newsId, lang);
     if (!mounted) return;
