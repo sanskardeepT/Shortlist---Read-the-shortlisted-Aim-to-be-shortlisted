@@ -220,7 +220,7 @@ class _LeadFeedItem extends StatelessWidget {
           children: [
             if (item.imageUrl != null && item.imageUrl!.isNotEmpty) ...[
               ClipRRect(
-                borderRadius: BorderRadius.circular(6),
+                borderRadius: BorderRadius.circular(8),
                 child: AspectRatio(
                   aspectRatio: 16 / 9,
                   child: CachedNetworkImage(
@@ -233,6 +233,32 @@ class _LeadFeedItem extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 12),
+            ] else ...[
+              Container(
+                width: double.infinity,
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                decoration: BoxDecoration(
+                  color: theme.colorScheme.primary.withValues(alpha: 0.08),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      item.subject.toUpperCase(),
+                      style: theme.textTheme.labelMedium?.copyWith(
+                        color: theme.colorScheme.primary,
+                      ),
+                    ),
+                    Text(
+                      item.sourceId.toUpperCase(),
+                      style: theme.textTheme.labelMedium,
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 10),
             ],
             _TagRow(item: item, mustReadLabel: l10n.mustRead, skimLabel: l10n.skim),
             const SizedBox(height: 6),
@@ -242,6 +268,15 @@ class _LeadFeedItem extends StatelessWidget {
                 color: item.isRead
                     ? theme.textTheme.bodySmall?.color
                     : theme.textTheme.headlineSmall?.color,
+              ),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              item.summary,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: theme.textTheme.bodySmall?.color,
               ),
             ),
             const SizedBox(height: 6),

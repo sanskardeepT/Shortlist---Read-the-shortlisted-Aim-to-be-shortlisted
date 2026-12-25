@@ -163,14 +163,36 @@ class _DetailScreenState extends ConsumerState<DetailScreen> {
               const SizedBox(height: 10),
               Text(item.summary, style: theme.textTheme.bodyLarge),
               const SizedBox(height: 14),
-              Text(
-                l10n.whyItMatters.toUpperCase(),
-                style: theme.textTheme.labelMedium?.copyWith(
-                  color: theme.colorScheme.primary,
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(14),
+                decoration: BoxDecoration(
+                  color: theme.colorScheme.primary.withValues(alpha: 0.06),
+                  border: Border(
+                    left: BorderSide(
+                      width: 4,
+                      color: theme.colorScheme.primary,
+                    ),
+                  ),
+                  borderRadius: const BorderRadius.only(
+                    topRight: Radius.circular(8),
+                    bottomRight: Radius.circular(8),
+                  ),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      l10n.whyItMatters.toUpperCase(),
+                      style: theme.textTheme.labelMedium?.copyWith(
+                        color: theme.colorScheme.primary,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(item.whyItMatters, style: theme.textTheme.bodyMedium),
+                  ],
                 ),
               ),
-              const SizedBox(height: 4),
-              Text(item.whyItMatters, style: theme.textTheme.bodyMedium),
               const SizedBox(height: 14),
               Wrap(
                 spacing: 8,

@@ -15,7 +15,7 @@ class OnboardingScreen extends ConsumerStatefulWidget {
 }
 
 class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
-  final _inviteCtrl = TextEditingController();
+  final _inviteCtrl = TextEditingController(text: 'SHORTLIST2026');
   final _districtCtrl = TextEditingController();
   final _degreeCtrl = TextEditingController();
   final _hobbyCtrl = TextEditingController();
